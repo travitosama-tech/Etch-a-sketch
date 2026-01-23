@@ -2,7 +2,9 @@ const container = document.querySelector(".container");
 
 
 function createDiv() {
-    return document.createElement("div");
+    const div = document.createElement("div");
+    div.classList.add("square");
+    return div;
 }
 
 function createGrid() {
@@ -13,3 +15,5 @@ function createGrid() {
         container.appendChild(createDiv());
     } while (i < 16);
 }
+
+createGrid();

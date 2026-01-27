@@ -31,16 +31,16 @@ window.addEventListener('resize', createGrid);
 let div = document.querySelectorAll('.square');
 
 div.forEach((div) => {
-    div.dataset.opacity = 1; // Initialize opacity to 1 (fully opaque)
+    div.dataset.darkness = 1; // Initialize darkness to 1 (100% brightness)
     div.addEventListener('mouseover', () => {
         const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
         div.style.backgroundColor = randomColor;
         div.style.imageRendering = 'pixelated';
-        div.style.filter = 'blur(0.5px) contrast(1.5)';
         
-        // Decrease opacity by 10% on each hover
-        div.dataset.opacity -= 0.1;
-        div.style.opacity = Math.max(div.dataset.opacity, 0); // Prevent opacity from going below 0
+        // Decrease brightness by 10% on each hover (darkening effect)
+        div.dataset.darkness -= 0.1;
+        const brightness = Math.max(div.dataset.darkness, 0);
+        div.style.filter = `brightness(${brightness}) contrast(1.5)`;
     });
 });
 
@@ -70,16 +70,16 @@ resizePad.addEventListener('click', function changeResolution() {
         // Re-attach hover event listeners to new squares
         let newDivs = document.querySelectorAll('.square');
         newDivs.forEach((div) => {
-            div.dataset.opacity = 1; // Initialize opacity to 1 (fully opaque)
+            div.dataset.darkness = 1; // Initialize darkness to 1 (100% brightness)
             div.addEventListener('mouseover', () => {
                 const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
                 div.style.backgroundColor = randomColor;
                 div.style.imageRendering = 'pixelated';
-                div.style.filter = 'blur(0.5px) contrast(1.5)';
                 
-                // Decrease opacity by 10% on each hover
-                div.dataset.opacity -= 0.1;
-                div.style.opacity = Math.max(div.dataset.opacity, 0); // Prevent opacity from going below 0
+                // Decrease brightness by 10% on each hover (darkening effect)
+                div.dataset.darkness -= 0.1;
+                const brightness = Math.max(div.dataset.darkness, 0);
+                div.style.filter = `brightness(${brightness}) contrast(1.5)`;
             });
         });
     }

@@ -31,10 +31,16 @@ window.addEventListener('resize', createGrid);
 let div = document.querySelectorAll('.square');
 
 div.forEach((div) => {
+    div.dataset.opacity = 1; // Initialize opacity to 1 (fully opaque)
     div.addEventListener('mouseover', () => {
-        div.style.backgroundColor = 'black';
+        const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+        div.style.backgroundColor = randomColor;
         div.style.imageRendering = 'pixelated';
         div.style.filter = 'blur(0.5px) contrast(1.5)';
+        
+        // Decrease opacity by 10% on each hover
+        div.dataset.opacity -= 0.1;
+        div.style.opacity = Math.max(div.dataset.opacity, 0); // Prevent opacity from going below 0
     });
 });
 
@@ -64,10 +70,16 @@ resizePad.addEventListener('click', function changeResolution() {
         // Re-attach hover event listeners to new squares
         let newDivs = document.querySelectorAll('.square');
         newDivs.forEach((div) => {
+            div.dataset.opacity = 1; // Initialize opacity to 1 (fully opaque)
             div.addEventListener('mouseover', () => {
-                div.style.backgroundColor = 'black';
+                const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+                div.style.backgroundColor = randomColor;
                 div.style.imageRendering = 'pixelated';
                 div.style.filter = 'blur(0.5px) contrast(1.5)';
+                
+                // Decrease opacity by 10% on each hover
+                div.dataset.opacity -= 0.1;
+                div.style.opacity = Math.max(div.dataset.opacity, 0); // Prevent opacity from going below 0
             });
         });
     }

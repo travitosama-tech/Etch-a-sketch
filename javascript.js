@@ -8,7 +8,7 @@ function createGrid() {
 
     const divSize = 16;
 
-    // Used math function to calculate amount of rows and columns
+    // Used math function to calculate amount of rows and columns.
     const numColumns = Math.floor(containerWidth / divSize);
     const numRows = Math.floor(containerHeight / divSize);
     const totalDivs = numColumns * numRows;
@@ -24,5 +24,51 @@ function createGrid() {
 }
 
 createGrid();
+// updates grid to match correct size when window is resized.
+window.addEventListener('resize', createGrid);
 
-window.addEventListener('resize', createGrid());
+
+let div = document.querySelectorAll('.square');
+
+div.forEach((div) => {
+    div.addEventListener('mouseover', () => {
+        div.style.backgroundColor = 'black';
+        div.style.imageRendering = 'pixelated';
+        div.style.filter = 'blur(0.5px) contrast(1.5)';
+    });
+});
+
+resizePad.addEventListener('click', function changeResolution() {
+    let size = prompt("Enter a new size for the sketch pad:");
+
+    if (size > 100) {
+        alert("Size too large!");
+    } else if (size && size > 0) {
+        const container = document.querySelector(".container");
+        
+        // Remove all existing grid squares
+        container.innerHTML = '';
+        
+        // Calculate total divs for the new grid
+        const totalDivs = size * size;
+
+        // Create new grid squares
+        let i = 0;
+        do {
+            i++;
+            const div = document.createElement("div");
+            div.classList.add("square");
+            container.appendChild(div);
+        } while (i < totalDivs);
+        
+        // Re-attach hover event listeners to new squares
+        let newDivs = document.querySelectorAll('.square');
+        newDivs.forEach((div) => {
+            div.addEventListener('mouseover', () => {
+                div.style.backgroundColor = 'black';
+                div.style.imageRendering = 'pixelated';
+                div.style.filter = 'blur(0.5px) contrast(1.5)';
+            });
+        });
+    }
+})
